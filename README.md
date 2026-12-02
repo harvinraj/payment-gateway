@@ -42,7 +42,7 @@ Supported status transitions:
 
 | Method | Path | Description | Request Body |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/healthz` | Health check endpoint | None |
+| `GET` | `/health` | Health check endpoint | None |
 | `POST` | `/payments` | Create a new payment in `PENDING` status | `{"merchant_id":"...","payment_reference":"...","amount_minor":2500,"currency":"MYR"}` |
 | `GET` | `/payments/{id}` | Fetch payment details by ID | Path parameter `{id}` |
 | `POST` | `/payments/status` | Transition a payment's status | `{"id":"...","status":"AUTHORIZED"}` |
@@ -62,7 +62,7 @@ Supported status transitions:
 
 3. Smoke-test the payment endpoints:
    ```bash
-   curl -i http://localhost:8080/healthz
+   curl -i http://localhost:8080/health
 
    curl -i -X POST http://localhost:8080/payments \
      -H "Content-Type: application/json" \
