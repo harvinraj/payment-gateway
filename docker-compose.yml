@@ -1,5 +1,6 @@
 services:
   gateway:
+    image: payment-gateway:latest
     build:
       context: .
       dockerfile: Dockerfile
